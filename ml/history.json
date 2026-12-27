@@ -1,0 +1,287 @@
+{
+ "note": "Earlier versions of the reader, kept so the numbers quoted for them can be checked.",
+ "printed_check_of_624": {
+  "version 2": {
+   "look": 552,
+   "final": 523,
+   "final_refused": 1
+  },
+  "version 3, final set with a faulty two-storey a (since corrected)": {
+   "final": 604
+  }
+ },
+ "judge_test": {
+  "version 1": {
+   "misread": 85,
+   "repaired": 43,
+   "judges": {
+    "svm": {
+     "all misread": {
+      "n": 85,
+      "original": 28,
+      "random": 28,
+      "bent": 52,
+      "bentOnly": 27,
+      "randomOnly": 3,
+      "p_vs_random": 8.430331945419312e-06
+     },
+     "repair ok": {
+      "n": 43,
+      "original": 19,
+      "random": 18,
+      "bent": 36,
+      "bentOnly": 19,
+      "randomOnly": 1,
+      "p_vs_random": 4.00543212890625e-05
+     },
+     "repair ok, judge also misread original": {
+      "n": 24,
+      "original": 0,
+      "random": 3,
+      "bent": 17,
+      "bentOnly": 15,
+      "randomOnly": 1,
+      "p_vs_random": 0.000518798828125
+     }
+    },
+    "extra_trees": {
+     "all misread": {
+      "n": 85,
+      "original": 22,
+      "random": 20,
+      "bent": 46,
+      "bentOnly": 26,
+      "randomOnly": 0,
+      "p_vs_random": 2.9802322387695312e-08
+     },
+     "repair ok": {
+      "n": 43,
+      "original": 16,
+      "random": 14,
+      "bent": 34,
+      "bentOnly": 20,
+      "randomOnly": 0,
+      "p_vs_random": 1.9073486328125e-06
+     },
+     "repair ok, judge also misread original": {
+      "n": 27,
+      "original": 0,
+      "random": 3,
+      "bent": 18,
+      "bentOnly": 15,
+      "randomOnly": 0,
+      "p_vs_random": 6.103515625e-05
+     }
+    }
+   }
+  },
+  "version 2": {
+   "misread": 90,
+   "repaired": 63,
+   "judges": {
+    "svm": {
+     "all misread": {
+      "n": 90,
+      "original": 32,
+      "random": 35,
+      "bent": 58,
+      "bentOnly": 24,
+      "randomOnly": 1,
+      "p_vs_random": 1.5497207641601562e-06
+     },
+     "repair ok": {
+      "n": 63,
+      "original": 26,
+      "random": 27,
+      "bent": 47,
+      "bentOnly": 21,
+      "randomOnly": 1,
+      "p_vs_random": 1.0967254638671875e-05
+     },
+     "repair ok, judge also misread original": {
+      "n": 37,
+      "original": 0,
+      "random": 4,
+      "bent": 22,
+      "bentOnly": 19,
+      "randomOnly": 1,
+      "p_vs_random": 4.00543212890625e-05
+     }
+    },
+    "extra_trees": {
+     "all misread": {
+      "n": 90,
+      "original": 26,
+      "random": 24,
+      "bent": 50,
+      "bentOnly": 26,
+      "randomOnly": 0,
+      "p_vs_random": 2.9802322387695312e-08
+     },
+     "repair ok": {
+      "n": 63,
+      "original": 24,
+      "random": 22,
+      "bent": 46,
+      "bentOnly": 24,
+      "randomOnly": 0,
+      "p_vs_random": 1.1920928955078125e-07
+     },
+     "repair ok, judge also misread original": {
+      "n": 39,
+      "original": 0,
+      "random": 2,
+      "bent": 22,
+      "bentOnly": 20,
+      "randomOnly": 0,
+      "p_vs_random": 1.9073486328125e-06
+     }
+    }
+   }
+  },
+  "version 3 before bends had to stay free of wobble": {
+   "misread": 71,
+   "repaired": 56,
+   "judges": {
+    "svm": {
+     "all misread": {
+      "n": 71,
+      "original": 19,
+      "random": 21,
+      "bent": 30,
+      "bentOnly": 13,
+      "randomOnly": 4,
+      "p_vs_random": 0.049041748046875
+     },
+     "repair ok": {
+      "n": 56,
+      "original": 16,
+      "random": 16,
+      "bent": 25,
+      "bentOnly": 12,
+      "randomOnly": 3,
+      "p_vs_random": 0.03515625
+     },
+     "repair ok, judge also misread original": {
+      "n": 40,
+      "original": 0,
+      "random": 3,
+      "bent": 12,
+      "bentOnly": 12,
+      "randomOnly": 3,
+      "p_vs_random": 0.03515625
+     }
+    },
+    "extra_trees": {
+     "all misread": {
+      "n": 71,
+      "original": 18,
+      "random": 18,
+      "bent": 37,
+      "bentOnly": 20,
+      "randomOnly": 1,
+      "p_vs_random": 2.09808349609375e-05
+     },
+     "repair ok": {
+      "n": 56,
+      "original": 16,
+      "random": 16,
+      "bent": 35,
+      "bentOnly": 19,
+      "randomOnly": 0,
+      "p_vs_random": 3.814697265625e-06
+     },
+     "repair ok, judge also misread original": {
+      "n": 40,
+      "original": 0,
+      "random": 4,
+      "bent": 19,
+      "bentOnly": 15,
+      "randomOnly": 0,
+      "p_vs_random": 6.103515625e-05
+     }
+    }
+   }
+  }
+ },
+ "tried and dropped": {
+  "what": "A second network (same recipe, other seed) that each bend also had to convince, with a larger margin (6 instead of 3). Chosen on held-out training writers, then scored once on the test writers.",
+  "why dropped": "Five fewer letters fixed, twice the download and waiting time, for four more letters read by one judge.",
+  "held_out_training_writers": {
+   "without": {
+    "fixed": "81 of 109",
+    "svm": "54 of 81",
+    "extra_trees": "51 of 81"
+   },
+   "with": {
+    "fixed": "79 of 109",
+    "svm": "63 of 79",
+    "extra_trees": "61 of 79"
+   }
+  },
+  "judge_test": {
+   "misread": 71,
+   "repaired": 51,
+   "judges": {
+    "svm": {
+     "all misread": {
+      "n": 71,
+      "original": 19,
+      "random": 18,
+      "bent": 34,
+      "bentOnly": 18,
+      "randomOnly": 2,
+      "p_vs_random": 0.0004024505615234375
+     },
+     "repair ok": {
+      "n": 51,
+      "original": 14,
+      "random": 13,
+      "bent": 25,
+      "bentOnly": 13,
+      "randomOnly": 1,
+      "p_vs_random": 0.0018310546875
+     },
+     "repair ok, judge also misread original": {
+      "n": 37,
+      "original": 0,
+      "random": 1,
+      "bent": 13,
+      "bentOnly": 13,
+      "randomOnly": 1,
+      "p_vs_random": 0.0018310546875
+     }
+    },
+    "extra_trees": {
+     "all misread": {
+      "n": 71,
+      "original": 18,
+      "random": 18,
+      "bent": 44,
+      "bentOnly": 26,
+      "randomOnly": 0,
+      "p_vs_random": 2.9802322387695312e-08
+     },
+     "repair ok": {
+      "n": 51,
+      "original": 17,
+      "random": 16,
+      "bent": 39,
+      "bentOnly": 23,
+      "randomOnly": 0,
+      "p_vs_random": 2.384185791015625e-07
+     },
+     "repair ok, judge also misread original": {
+      "n": 34,
+      "original": 0,
+      "random": 2,
+      "bent": 22,
+      "bentOnly": 20,
+      "randomOnly": 0,
+      "p_vs_random": 1.9073486328125e-06
+     }
+    }
+   }
+  }
+ }
+}

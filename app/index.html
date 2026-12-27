@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>better-ocr</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="sheet">
+  <div class="margin-line" aria-hidden="true"></div>
+
+  <div id="top-band" class="band ruled top-band">
+    <div class="pad">
+      <header class="intro">
+        <h1>better-ocr</h1>
+        <p id="lede" class="lede">OCR misreads this handwriting. Drag to see which strokes change the reading.</p>
+      </header>
+      <div class="word-head">
+        <p id="mode-label" class="mode-label">Someone else's writing</p>
+        <button id="mode-btn" type="button">Write your own</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="band word-band">
+    <div class="pad">
+      <p id="boot" class="notice" role="alert" hidden></p>
+      <div id="app">
+        <div id="targets" class="targets" aria-hidden="true" hidden></div>
+        <div id="word-stage" class="word-stage">
+          <canvas id="ruling-canvas" class="ruling-canvas" aria-hidden="true"></canvas>
+          <canvas id="word-canvas" class="word-canvas" tabindex="-1" aria-label="Word line"></canvas>
+          <div id="reads" class="reads">
+            <p id="reads-label" class="reads-label" aria-hidden="true">The computer sees</p>
+          </div>
+        </div>
+        <p id="read-line" class="sr-only" aria-live="polite" aria-atomic="true"><span class="read-prefix">The computer sees:</span> <span id="read-chars"></span></p>
+      </div>
+    </div>
+  </div>
+
+  <div id="bottom-band" class="band ruled bottom-band">
+    <div class="pad">
+      <div id="slider-row" class="slider-row word-slider off">
+        <span class="slider-end">As written</span>
+        <div class="slider-wrap">
+          <input id="bend" type="range" min="0" max="100" step="1" value="0" aria-label="Bend the letters from as written to reads correctly">
+          <span id="ticks" class="ticks" aria-hidden="true"></span>
+        </div>
+        <span class="slider-end">Reads correctly</span>
+      </div>
+
+      <p id="status" class="status" aria-live="polite"></p>
+      <div class="note-slot">
+        <p id="redo-note" class="note" aria-live="polite"></p>
+        <p id="guide-line" class="note"></p>
+      </div>
+
+
+    </div>
+  </div>
+
+  <div id="detail" class="band detail-band" hidden>
+    <div class="pad">
+      <section class="detail-inner" aria-label="Letter detail">
+        <div class="detail-head">
+          <p id="detail-title" class="detail-title"></p>
+          <button id="detail-close" type="button">Close</button>
+        </div>
+        <div class="detail-grid">
+          <div class="detail-main">
+            <div class="detail-canvas-wrap">
+              <canvas id="detail-canvas" class="detail-canvas" role="img" aria-label="The selected letter, with the ink as written and the bent ink"></canvas>
+            </div>
+            <div id="detail-slider-row" class="slider-row">
+              <span class="slider-end">As written</span>
+              <div class="slider-wrap">
+                <input id="detail-bend" type="range" min="0" max="100" step="1" value="0" aria-label="Bend this letter from as written to reads correctly">
+                <span id="detail-tick" class="tick" hidden></span>
+              </div>
+              <span class="slider-end">Reads correctly</span>
+            </div>
+            <p id="detail-change" class="change-line"></p>
+            <p id="detail-size" class="size-line"></p>
+            <p id="detail-fail" class="fail-line" hidden>No small change fixes this one. Try writing it again.</p>
+            <button id="detail-again" type="button">Write it again</button>
+          </div>
+          <div class="detail-read">
+            <div id="detail-big" class="big-letter" aria-live="polite" aria-label="Current reading"></div>
+            <ol id="detail-bars" class="bars" aria-label="Top three readings"></ol>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <div class="band quiet-band">
+    <div class="pad">
+      <div class="quiet-line">
+        <span class="word-pick">
+          <label class="sr-only" for="word-select">Word</label>
+          <select id="word-select">
+            <optgroup id="group-examples" label="See an example"></optgroup>
+            <optgroup label="Write it yourself">
+              <option value="clean">clean</option>
+              <option value="quiz">quiz</option>
+              <option value="happy">happy</option>
+              <option value="unfold">unfold</option>
+            </optgroup>
+          </select>
+          <label class="sr-only" for="custom-word">Or type your own word, letters a to z, up to 8 letters</label>
+          <input id="custom-word" type="text" inputmode="latin" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="or type a word" maxlength="16">
+          <button id="clear-all" type="button">Clear all</button>
+        </span>
+        <span id="credit" class="quiet-credit"></span>
+        <details class="inline-details">
+          <summary>How it works and what it cannot do</summary>
+          <div class="details-body">
+            <p>It reads lowercase letters drawn one at a time, cannot scan pages or photos, and has no demonstrated advantage over other OCR products.</p>
+            <p>A small neural network reads each letter from a 24 by 24 picture of the strokes. When it misreads a letter, better-ocr moves the points of that person's own letter until it finds a small, smooth bend that reads correctly or runs out of attempts. It stops at the first success, so a smaller bend may exist. It does not turn the letter into a font or copy someone else's handwriting.</p>
+            <p>This has been tested only with software readers. We have not tested whether people find a bent letter easier to read, so we do not claim that. A bend that works for the software reader here may not help a person, and a letter it gets right may still be hard for someone else. Two other software readers that took no part in the bending also read the bent letters better: of 50 letters better-ocr fixed, each read 15 before; after, one read 25 and the other 31. With random bends of the same size, the two readers got 16 and 15 right.</p>
+            <p>It reads one lowercase letter at a time, a to z, and can say a mark is not a letter. A small bend cannot fix every letter; those are left as they are and marked "No small fix". The example words were picked because every misread letter in them can be fixed. In our test of 71 misread letters, 21 could not. Nothing is saved and nothing leaves this page.</p>
+          </div>
+        </details>
+      </div>
+      <p id="word-note" class="note" aria-live="polite"></p>
+    </div>
+  </div>
+</div>
+
+<script src="weights.js"></script>
+<script src="samples.js"></script>
+<script src="guides.js"></script>
+<script src="engine.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,20 @@
+{
+ "set": "final",
+ "letters": 1040,
+ "letter_accuracy_without_reject": 0.9326923076923077,
+ "letter_accuracy": 0.9317307692307693,
+ "real_letters_rejected": 0.0009615384615384616,
+ "printed_letters_rejected": 0.0,
+ "marks_caught": 0.54125,
+ "marks_caught_by_kind": {
+  "straight lines": 0.13,
+  "boxes": 0.15,
+  "triangles": 0.41,
+  "crossed circles": 0.9,
+  "zigzags": 0.72,
+  "spirals": 0.91,
+  "scribbles": 0.72,
+  "random strokes": 0.39
+ },
+ "offset": -3.5190688166205506
+}

@@ -1,0 +1,64 @@
+{
+ "misread": 71,
+ "repaired": 50,
+ "judges": {
+  "svm": {
+   "all misread": {
+    "n": 71,
+    "original": 19,
+    "random": 21,
+    "bent": 31,
+    "bentOnly": 14,
+    "randomOnly": 4,
+    "p_vs_random": 0.0308837890625
+   },
+   "repair ok": {
+    "n": 50,
+    "original": 15,
+    "random": 16,
+    "bent": 25,
+    "bentOnly": 12,
+    "randomOnly": 3,
+    "p_vs_random": 0.03515625
+   },
+   "repair ok, judge also misread original": {
+    "n": 35,
+    "original": 0,
+    "random": 3,
+    "bent": 12,
+    "bentOnly": 12,
+    "randomOnly": 3,
+    "p_vs_random": 0.03515625
+   }
+  },
+  "extra_trees": {
+   "all misread": {
+    "n": 71,
+    "original": 18,
+    "random": 18,
+    "bent": 37,
+    "bentOnly": 20,
+    "randomOnly": 1,
+    "p_vs_random": 2.09808349609375e-05
+   },
+   "repair ok": {
+    "n": 50,
+    "original": 15,
+    "random": 15,
+    "bent": 31,
+    "bentOnly": 16,
+    "randomOnly": 0,
+    "p_vs_random": 3.0517578125e-05
+   },
+   "repair ok, judge also misread original": {
+    "n": 35,
+    "original": 0,
+    "random": 3,
+    "bent": 16,
+    "bentOnly": 13,
+    "randomOnly": 0,
+    "p_vs_random": 0.000244140625
+   }
+  }
+ }
+}

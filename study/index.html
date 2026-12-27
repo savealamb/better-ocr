@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>better-ocr reader test</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="sheet">
+  <div class="margin-line" aria-hidden="true"></div>
+  <main class="page">
+    <header class="intro">
+      <h1>better-ocr</h1>
+      <p class="lede">Reader test</p>
+    </header>
+
+    <p id="test-banner" class="notice test" hidden>Test data: every answer on this page is simulated and labelled as test data. It is not a real reader result.</p>
+    <p id="storage-warning" class="notice" role="alert" hidden></p>
+
+    <section id="screen-start" class="screen" aria-label="Start">
+      <p id="start-text" class="lead sheet-text"></p>
+      <p id="count-note" class="note sheet-text" hidden></p>
+      <p class="host-note">Host note: ask people who have not seen the app; aim for 9 or more readers, in threes.</p>
+      <div class="actions">
+        <button id="start" type="button" class="primary">Start</button>
+      </div>
+    </section>
+
+    <section id="screen-quiz" class="screen" aria-label="Read the letter" hidden>
+      <div class="quiz-head">
+        <span id="progress" class="progress" aria-live="polite"></span>
+        <span id="reader-tag"></span>
+      </div>
+      <div class="letter-stage">
+        <canvas id="letter-canvas" class="letter-canvas" role="img" aria-label="A handwritten letter to read"></canvas>
+      </div>
+      <div class="answer-row">
+        <label class="answer-label" for="answer">Type the letter you see:</label>
+        <input id="answer" type="text" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="1" placeholder="a-z">
+        <button id="cant-tell" type="button">Can't tell</button>
+      </div>
+      <p class="note sheet-text">Type a to z, or press "Can't tell". No going back.</p>
+    </section>
+
+    <section id="screen-end" class="screen" aria-label="Finished" hidden>
+      <p id="end-text" class="big-line sheet-text">Thank you. Hand the device back.</p>
+      <div class="actions">
+        <button id="show-results" type="button" class="primary">Show results</button>
+      </div>
+    </section>
+
+    <section id="screen-results" class="screen" aria-label="Results" hidden>
+      <h2 class="sheet-text">Results</h2>
+      <p id="readers-count" class="sheet-text"></p>
+      <ul id="form-scores" class="forms" aria-label="Correct answers by form"></ul>
+      <p class="note sheet-text">Correct out of letters shown, pooled over all readers on this device.</p>
+      <p class="host-note">Host note: ask people who have not seen the app; aim for 9 or more readers, in threes.</p>
+      <div class="actions">
+        <button id="copy-results" type="button" class="primary">Copy results</button>
+        <button id="next-reader" type="button">Next reader</button>
+        <button id="delete-results" type="button" class="danger">Delete all results</button>
+      </div>
+      <p id="copy-status" class="copy-status" aria-live="polite"></p>
+      <label id="csv-label" class="sr-only" for="csv-fallback" hidden>Results CSV</label>
+      <textarea id="csv-fallback" class="csv-fallback" readonly hidden></textarea>
+    </section>
+  </main>
+</div>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,36 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>better-ocr: cover</title>
+<style>
+@font-face{font-family:Cantarell;src:url(../app/fonts/Cantarell-Regular.otf);font-weight:400}
+@font-face{font-family:Cantarell;src:url(../app/fonts/Cantarell-Bold.otf);font-weight:700}
+@font-face{font-family:Cantarell;src:url(../app/fonts/Cantarell-ExtraBold.otf);font-weight:800}
+*{box-sizing:border-box;margin:0}body{width:100vw;height:100vh;overflow:hidden;background:#fff;color:#14181f;font:400 22px/1.35 Cantarell,sans-serif}
+.card{position:absolute;inset:0;display:none}.card.on{display:block}canvas,svg{position:absolute;left:0;top:0}
+</style></head><body>
+<div class="card" id="cover"><canvas></canvas></div>
+<script src="../app/weights.js"></script><script src="../app/samples.js"></script><script src="../app/engine.js"></script>
+<script>
+const E=NearlyEngine,W=innerWidth,H=innerHeight,INK='#16213a',PALE='#a9bcd6',GREY='#47525f',RED='#b3261e',RULE='#d6e5f2',BLUE='#5f92bd';
+const reader=E.loadReader(globalThis.NEARLY_WEIGHTS||globalThis.READER_WEIGHTS||globalThis.NEARLY_READER);
+const word=NEARLY_SAMPLES.words.find(w=>w.word==='puzzle');
+const L=word.letters.map(l=>{const r=E.read(reader,l.strokes),bad=r.top[0].letter!==l.letter,q=bad?E.repair(reader,l.strokes,l.letter,{okP:.7,maxMove:.25}):null;return{...l,read:r.top[0].letter,bad,strokes:q?q.original||l.strokes:l.strokes,fix:q?q.strokes:l.strokes}});
+function ctxOf(id){const c=document.querySelector('#'+id+' canvas'),d=devicePixelRatio;c.width=W*d;c.height=H*d;c.style.width=W+'px';c.style.height=H+'px';const x=c.getContext('2d');x.scale(d,d);x.fillStyle='#fff';x.fillRect(0,0,W,H);x.lineCap=x.lineJoin='round';return x}
+function stroke(x,ss,f,col,w){x.strokeStyle=col;x.lineWidth=w;for(const s of ss){x.beginPath();const p=s.map(f);x.moveTo(p[0][0],p[0][1]);if(p.length<2)x.lineTo(p[0][0]+.1,p[0][1]);for(let i=1;i<p.length-1;i++)x.quadraticCurveTo(p[i][0],p[i][1],(p[i][0]+p[i+1][0])/2,(p[i][1]+p[i+1][1])/2);const e=p[p.length-1];x.lineTo(e[0],e[1]);x.stroke()}}
+function text(x,s,a,b,font,col,al='left'){x.font=font+' Cantarell';x.fillStyle=col;x.textAlign=al;x.textBaseline='alphabetic';x.fillText(s,a,b)}
+// Lay the word out as one line of ink inside a rectangle; returns per-letter maps and centres.
+function lay(x0,y0,w,h,gapF=.16){const bb=L.map(l=>{const p=l.strokes.concat(l.fix).flat();return[Math.min(...p.map(q=>q[0])),Math.max(...p.map(q=>q[0])),Math.min(...p.map(q=>q[1])),Math.max(...p.map(q=>q[1]))]});
+const top=Math.min(...bb.map(b=>b[2])),bot=Math.max(...bb.map(b=>b[3])),avg=bb.reduce((a,b)=>a+b[1]-b[0],0)/bb.length,gap=avg*gapF,tot=bb.reduce((a,b)=>a+b[1]-b[0],0)+gap*(L.length-1),s=Math.min(w/tot,h/(bot-top));
+let X=x0+(w-tot*s)/2;const base=bb.map(b=>b[3]).sort((a,b)=>a-b)[2];const m=bb.map(b=>{const ox=X-b[0]*s;X+=(b[1]-b[0]+gap)*s;return{f:p=>[ox+p[0]*s,y0+(p[1]-top)*s],c:ox+(b[0]+b[1])/2*s}});return{m,s,base:y0+(base-top)*s,bot:y0+(bot-top)*s}}
+function rules(x,from,to,step){x.strokeStyle=RULE;x.lineWidth=1;for(let y=from;y<to;y+=step){x.beginPath();x.moveTo(0,y+.5);x.lineTo(W,y+.5);x.stroke()}}
+function margin(x,at){x.strokeStyle='#e08a86';x.lineWidth=1.5;x.beginPath();x.moveTo(at,0);x.lineTo(at,H);x.stroke()}
+const draw={
+ cover(){const x=ctxOf('cover');const st=H/18,u=W/1500,A=lay(W*.07,H*.21,W*.86,H*.44),r0=A.base%st;rules(x,r0,H,st);margin(x,W*.034);const ln=n=>A.base+n*st;
+  x.strokeStyle=BLUE;x.lineWidth=2;x.beginPath();x.moveTo(0,A.base);x.lineTo(W,A.base);x.stroke();
+  L.forEach((l,i)=>{if(l.bad)stroke(x,l.strokes,A.m[i].f,PALE,6*u);stroke(x,l.fix,A.m[i].f,INK,15*u)});
+  text(x,'better-ocr',W*.07,ln(-6),`800 ${84*u}px`,INK);text(x,'Why does OCR misread this word?',W*.93,ln(-6),`400 ${40*u}px`,INK,'right');
+  const y1=ln(4),y2=ln(7);text(x,'The computer read',W*.07,ln(2),`700 ${28*u}px`,GREY);text(x,'Now it reads',W*.07,ln(5),`700 ${28*u}px`,GREY);
+  L.forEach((l,i)=>{const cx=A.m[i].c;text(x,l.read,cx,y1,`800 ${84*u}px`,l.bad?RED:INK,'center');text(x,l.letter,cx,y2,`800 ${84*u}px`,INK,'center')})}
+};
+window.show=(id,t)=>{document.querySelectorAll('.card').forEach(c=>c.classList.toggle('on',c.id===id));draw[id](t)};
+document.fonts.load('800 20px Cantarell');document.fonts.load('700 20px Cantarell');document.fonts.load('400 20px Cantarell');
+document.fonts.ready.then(()=>{window.READY=true;const id=location.hash.slice(1);show(id||"cover",0)});
+</script></body></html>

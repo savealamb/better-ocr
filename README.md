@@ -7,7 +7,7 @@ It reads lowercase letters drawn one at a time, cannot scan pages or photos, and
 
 Write a word. A small neural network reads each letter. Drag the slider and the misread letters bend, in place, until they read correctly. The ink stays yours.
 
-**Try it:** open `app/index.html` in a browser. There is nothing to install and nothing is sent anywhere.
+**Try it:** https://savealamb.github.io/better-ocr/ or open `app/index.html` in a browser. There is nothing to install and nothing is sent anywhere.
 
 ## How it works
 1. **Read.** Strokes are resampled to 64 points, drawn on a 24 x 24 grid and read by a convolutional network (about 118,000 weights) trained from scratch.
